@@ -282,16 +282,16 @@ export const PROJECTS_LIST: ProjectItem[] = [
     id: 'pearl-quest',
     number: '04',
     title: 'Pearl Quest',
-    category: 'Web Application · Login Portal',
+    category: 'Web Application · Milk Tea Management System',
     description:
-      'A secure login portal with user authentication and session management.',
+      'A web-based management platform designed to streamline milk tea business operations through centralized product, inventory, order, and customer management.',
     context:
-      'A standalone web application built for user access control, deployed on Vercel.',
-    technologies: ['React', 'TypeScript', 'Vercel'],
+      'Core areas include staff authentication, product management, inventory management, order management, customer management, and business operations — an organized staff workspace that supports daily business activities and helps improve operational efficiency.',
+    technologies: ['Staff Authentication', 'Product Management', 'Inventory Management', 'Order Management', 'Customer Management', 'Business Operations'],
     liveUrl: 'https://pearl-quest-chi.vercel.app/login',
     image: '/src/assets/images/e0f154ec-1f6a-4eb7-850f-074df6550b3e.webp',
     imageAlt:
-      'Pearl Quest login portal interface representing secure user authentication',
-    artworkCaption: 'Illustrated concept artwork — Pearl Quest',
+      'Pearl Quest milk tea management system interface representing centralized business operations',
+    artworkCaption: 'Illustrated concept artwork — Pearl Quest Milk Tea Management System',
   },
 ];
