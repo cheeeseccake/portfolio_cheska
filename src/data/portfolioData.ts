@@ -262,4 +262,20 @@ export const PROJECTS_LIST: ProjectItem[] = [
     artworkCaption: 'Illustrated concept artwork — Health & Clinic Module',
     liveUrl: 'https://legal.bcp-hrms.com/modules/clinic/index.php',
   },
+  {
+    id: 'weatherify',
+    number: '03',
+    title: 'Weatherify',
+    category: 'Web Application · Weather Dashboard',
+    description:
+      'A weather application that provides real-time forecasts and conditions.',
+    context:
+      'A standalone weather dashboard built with modern frontend tooling and deployed on Vercel.',
+    technologies: ['React', 'TypeScript', 'Vercel'],
+    liveUrl: 'https://weatherify-xi.vercel.app/',
+    image: '/src/assets/images/project_weatherify_placeholder.jpg',
+    imageAlt:
+      'Weatherify dashboard illustration representing real-time weather forecast application',
+    artworkCaption: 'Illustrated concept artwork — Weatherify',
+  },
 ];
