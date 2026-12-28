@@ -273,7 +273,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'A standalone weather dashboard built with modern frontend tooling and deployed on Vercel.',
     technologies: ['React', 'TypeScript', 'Vercel'],
     liveUrl: 'https://weatherify-xi.vercel.app/',
-    image: '/src/assets/images/project_weatherify_placeholder.jpg',
+    image: '/src/assets/images/54060f7e-1d32-44e7-9116-5fb54248b496.webp',
     imageAlt:
       'Weatherify dashboard illustration representing real-time weather forecast application',
     artworkCaption: 'Illustrated concept artwork — Weatherify',
