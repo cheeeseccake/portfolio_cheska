@@ -148,6 +148,7 @@ export function ZoneDrawer({
               </div>
 
               <div className="rounded-2xl bg-[#FFFFFF] border border-[#554638]/12 p-5 space-y-2">
+                <img src="/bcp-logo.png" alt="Bestlink College of the Philippines logo" className="h-12 w-12 object-contain" />
                 <p className="text-xs font-semibold text-[#536B4D]">
                   Educational Background
                 </p>

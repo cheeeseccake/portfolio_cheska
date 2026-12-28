@@ -34,7 +34,7 @@ export function Avatar() {
         {/* Stationary cream recessed matting */}
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#FFFAF0] flex items-center justify-center border border-[#554638]/10">
           {/* Gentle idle float applies ONLY to the inner avatar content; NEVER scales on hover */}
-          <div className="animate-float-gentle w-full h-full flex items-center justify-center">
+          <div className="w-full h-full flex items-center justify-center">
             {showCustomImage ? (
               <img
                 src={AVATAR_IMAGE_SRC}

@@ -260,5 +260,6 @@ export const PROJECTS_LIST: ProjectItem[] = [
     imageAlt:
       'Watercolor desk illustration with a sage-green stethoscope, cream clinic folio with a soft peach cross, wooden clipboard, chamomile jar, teacup, and laptop representing the Employee Health and Clinic Management System',
     artworkCaption: 'Illustrated concept artwork — Health & Clinic Module',
+    liveUrl: 'https://legal.bcp-hrms.com/modules/clinic/index.php',
   },
 ];

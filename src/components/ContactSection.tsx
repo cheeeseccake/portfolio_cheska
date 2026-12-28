@@ -271,7 +271,8 @@ export function ContactSection({
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={() => { window.location.href = 'https://gmail.com'; }}
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#536B4D] px-6 py-2.5 text-sm font-medium text-[#FFFAF0] hover:bg-[#42573D] transition-colors whitespace-nowrap shrink-0"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
