@@ -7,6 +7,16 @@ interface ProjectCardProps {
   onOpenModal: (project: ProjectItem) => void;
 }
 
+const DEMO_EMAIL = 'cheska.jalotjot@icloud.com';
+
+function demoMailto(project: ProjectItem): string {
+  const subject = encodeURIComponent(`Demo Request: ${project.title}`);
+  const body = encodeURIComponent(
+    `Hi Cheska,\n\nI would like to request a demo of the "${project.title}" project.\n\nBest regards`
+  );
+  return `mailto:${DEMO_EMAIL}?subject=${subject}&body=${body}`;
+}
+
 export function ProjectCard({ project, onOpenModal }: ProjectCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [imgError, setImgError] = useState(false);
@@ -96,6 +106,14 @@ export function ProjectCard({ project, onOpenModal }: ProjectCardProps) {
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           )}
+
+          <a
+            href={demoMailto(project)}
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#536B4D] px-4 py-2 text-sm font-medium text-[#FFFAF0] hover:bg-[#42573D] transition-colors whitespace-nowrap shrink-0"
+          >
+            Request Demo
+            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
 
           <button
             type="button"
