@@ -289,7 +289,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'A standalone web application built for user access control, deployed on Vercel.',
     technologies: ['React', 'TypeScript', 'Vercel'],
     liveUrl: 'https://pearl-quest-chi.vercel.app/login',
-    image: '/src/assets/images/54060f7e-1d32-44e7-9116-5fb54248b496.webp',
+    image: '/src/assets/images/e0f154ec-1f6a-4eb7-850f-074df6550b3e.webp',
     imageAlt:
       'Pearl Quest login portal interface representing secure user authentication',
     artworkCaption: 'Illustrated concept artwork — Pearl Quest',
