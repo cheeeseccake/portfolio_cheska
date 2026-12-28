@@ -32,6 +32,7 @@ import { SideQuestGameModal } from './SideQuestGameModal';
 import { WelcomeIntro } from './WelcomeIntro';
 import { ZoneDrawer } from './ZoneDrawer';
 import { BackgroundMusic } from './BackgroundMusic';
+import { NowPlayingFlash } from './NowPlayingFlash';
 
 const JOURNEY_STORAGE_KEY = 'cheska_journey_v2';
 const UI_STORAGE_KEY = 'cheska_ui_v2';
@@ -47,7 +48,6 @@ interface SavedUI {
   soundOn?: boolean;
   cameraMode?: CameraMode;
   activeZone?: ZoneId | null;
-  showIntro?: boolean;
 }
 
 function loadJourney(): SavedJourney {
@@ -135,7 +135,7 @@ export function InteractiveWorldView({
   const initialJourney = useRef<SavedJourney>(loadJourney()).current;
   const savedUI = loadUI();
 
-  const [showIntro, setShowIntro] = useState(Boolean(savedUI.showIntro ?? true));
+  const [showIntro, setShowIntro] = useState(true);
   const [showLevels, setShowLevels] = useState(false);
   const [showQuestsMenu, setShowQuestsMenu] = useState(false);
   const [cameraMode, setCameraMode] = useState<CameraMode>(savedUI.cameraMode ?? 'closeup');
@@ -161,6 +161,8 @@ export function InteractiveWorldView({
 
   const [lockNotice, setLockNotice] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(savedUI.soundOn ?? true);
+  const [currentTrack, setCurrentTrack] = useState<{ artist: string; title: string } | null>(null);
+  const [flashVisible, setFlashVisible] = useState(false);
   const [contextLost, setContextLost] = useState(false);
 
   const showNotice = useCallback((msg: string) => {
@@ -367,7 +369,7 @@ export function InteractiveWorldView({
     }
 
     setShowIntro(false);
-    saveUI({ showIntro: false, activeZone: zoneId });
+    saveUI({ activeZone: zoneId });
     setShowQuestsMenu(false);
     setLevelSuccess(null);
     setActiveZone(zoneId);
@@ -385,7 +387,7 @@ export function InteractiveWorldView({
       return;
     }
     setShowIntro(false);
-    saveUI({ showIntro: false });
+    saveUI({});
     setShowQuestsMenu(false);
     setLevelSuccess(null);
     setOpenZone(null);
@@ -990,7 +992,18 @@ export function InteractiveWorldView({
         onDownloadResume={onDownloadResume}
         onOpenResume={onOpenResume}
       />
-      <BackgroundMusic enabled={soundOn} />
+      <BackgroundMusic
+        enabled={soundOn}
+        onTrackChange={(track) => {
+          setCurrentTrack(track);
+          setFlashVisible(true);
+        }}
+      />
+      <NowPlayingFlash
+        track={currentTrack}
+        visible={flashVisible}
+        onHide={() => setFlashVisible(false)}
+      />
     </div>
   );
 }
