@@ -34,12 +34,20 @@ import { ZoneDrawer } from './ZoneDrawer';
 import { BackgroundMusic } from './BackgroundMusic';
 
 const JOURNEY_STORAGE_KEY = 'cheska_journey_v2';
+const UI_STORAGE_KEY = 'cheska_ui_v2';
 
 interface SavedJourney {
   unlockedMaxOrder: number;
   questStatuses: Record<string, QuestStatus>;
   exploredLevels: ZoneId[];
   finaleShown?: boolean;
+}
+
+interface SavedUI {
+  soundOn?: boolean;
+  cameraMode?: CameraMode;
+  activeZone?: ZoneId | null;
+  showIntro?: boolean;
 }
 
 function loadJourney(): SavedJourney {
@@ -83,6 +91,25 @@ function saveJourney(journey: SavedJourney): void {
   }
 }
 
+function loadUI(): SavedUI {
+  try {
+    const raw = window.localStorage.getItem(UI_STORAGE_KEY);
+    if (!raw) return {};
+    return JSON.parse(raw) as Partial<SavedUI>;
+  } catch {
+    return {};
+  }
+}
+
+function saveUI(next: Partial<SavedUI>): void {
+  try {
+    const current = loadUI();
+    window.localStorage.setItem(UI_STORAGE_KEY, JSON.stringify({ ...current, ...next }));
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+}
+
 interface InteractiveWorldViewProps {
   onSwitchToClassic: () => void;
   onOpenResume: () => void;
@@ -106,16 +133,17 @@ export function InteractiveWorldView({
   const lockNoticeTimer = useRef<number | null>(null);
 
   const initialJourney = useRef<SavedJourney>(loadJourney()).current;
+  const savedUI = loadUI();
 
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(Boolean(savedUI.showIntro ?? true));
   const [showLevels, setShowLevels] = useState(false);
   const [showQuestsMenu, setShowQuestsMenu] = useState(false);
-  const [cameraMode, setCameraMode] = useState<CameraMode>('closeup');
+  const [cameraMode, setCameraMode] = useState<CameraMode>(savedUI.cameraMode ?? 'closeup');
   const [currentBiome, setCurrentBiome] = useState<WorldZone>(WORLD_ZONES[0]);
   const [hoverLabel, setHoverLabel] = useState<string | null>(null);
   const [hoveredZone, setHoveredZone] = useState<ZoneId | null>(null);
-  const [openZone, setOpenZone] = useState<ZoneId | null>(null);
-  const [activeZone, setActiveZone] = useState<ZoneId | null>('about');
+  const [openZone, setOpenZone] = useState<ZoneId | null>(savedUI.activeZone ?? null);
+  const [activeZone, setActiveZone] = useState<ZoneId | null>(savedUI.activeZone ?? 'about');
 
   const [unlockedMaxOrder, setUnlockedMaxOrder] = useState<number>(initialJourney.unlockedMaxOrder);
   const [questStatuses, setQuestStatuses] = useState<Record<string, QuestStatus>>(
@@ -132,7 +160,7 @@ export function InteractiveWorldView({
   const [confettiActive, setConfettiActive] = useState(false);
 
   const [lockNotice, setLockNotice] = useState<string | null>(null);
-  const [soundOn, setSoundOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(savedUI.soundOn ?? true);
   const [contextLost, setContextLost] = useState(false);
 
   const showNotice = useCallback((msg: string) => {
@@ -308,10 +336,15 @@ export function InteractiveWorldView({
     );
   }, [showIntro, openZone, activeSideQuest, showFinaleModal]);
 
+  useEffect(() => {
+    saveUI({ activeZone });
+  }, [activeZone]);
+
   const handleToggleSound = () => {
     setSoundOn((prev) => {
       const next = !prev;
       engineRef.current?.setSoundEnabled(next);
+      saveUI({ soundOn: next });
       return next;
     });
   };
@@ -319,6 +352,7 @@ export function InteractiveWorldView({
   const handleToggleCameraMode = () => {
     const next: CameraMode = cameraMode === 'closeup' ? 'overview' : 'closeup';
     setCameraMode(next);
+    saveUI({ cameraMode: next });
     engineRef.current?.setCameraMode(next);
   };
 
@@ -333,6 +367,7 @@ export function InteractiveWorldView({
     }
 
     setShowIntro(false);
+    saveUI({ showIntro: false, activeZone: zoneId });
     setShowQuestsMenu(false);
     setLevelSuccess(null);
     setActiveZone(zoneId);
@@ -350,6 +385,7 @@ export function InteractiveWorldView({
       return;
     }
     setShowIntro(false);
+    saveUI({ showIntro: false });
     setShowQuestsMenu(false);
     setLevelSuccess(null);
     setOpenZone(null);
