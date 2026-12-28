@@ -278,4 +278,20 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Weatherify dashboard illustration representing real-time weather forecast application',
     artworkCaption: 'Illustrated concept artwork — Weatherify',
   },
+  {
+    id: 'pearl-quest',
+    number: '04',
+    title: 'Pearl Quest',
+    category: 'Web Application · Login Portal',
+    description:
+      'A secure login portal with user authentication and session management.',
+    context:
+      'A standalone web application built for user access control, deployed on Vercel.',
+    technologies: ['React', 'TypeScript', 'Vercel'],
+    liveUrl: 'https://pearl-quest-chi.vercel.app/login',
+    image: '/src/assets/images/54060f7e-1d32-44e7-9116-5fb54248b496.webp',
+    imageAlt:
+      'Pearl Quest login portal interface representing secure user authentication',
+    artworkCaption: 'Illustrated concept artwork — Pearl Quest',
+  },
 ];
