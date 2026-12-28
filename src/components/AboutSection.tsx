@@ -72,13 +72,16 @@ export function AboutSection() {
           {/* Education card */}
           <div className="lg:col-span-5">
             <div className="card-paper rounded-2xl border border-[#554638]/10 overflow-hidden">
-              <div className="bg-[#DCE6D4]/55 px-6 sm:px-7 py-5 border-b border-[#554638]/10">
-                <p className="text-xs font-medium text-[#536B4D] tracking-wide">
-                  Educational Background
-                </p>
-                <h3 className="mt-1 font-display text-2xl font-semibold text-[#554638]">
-                  {ABOUT_CONTENT.education.institution}
-                </h3>
+              <div className="bg-[#DCE6D4]/55 px-6 sm:px-7 py-5 border-b border-[#554638]/10 flex items-center gap-4">
+                <img src="/bcp-logo.png" alt="Bestlink College of the Philippines logo" className="h-12 w-12 object-contain" />
+                <div>
+                  <p className="text-xs font-medium text-[#536B4D] tracking-wide">
+                    Educational Background
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-[#554638]">
+                    {ABOUT_CONTENT.education.institution}
+                  </h3>
+                </div>
               </div>
 
               <div className="px-6 sm:px-7 py-6 space-y-4">

@@ -31,6 +31,7 @@ import { ConfettiBurst } from './ConfettiBurst';
 import { SideQuestGameModal } from './SideQuestGameModal';
 import { WelcomeIntro } from './WelcomeIntro';
 import { ZoneDrawer } from './ZoneDrawer';
+import { BackgroundMusic } from './BackgroundMusic';
 
 const JOURNEY_STORAGE_KEY = 'cheska_journey_v2';
 
@@ -131,7 +132,7 @@ export function InteractiveWorldView({
   const [confettiActive, setConfettiActive] = useState(false);
 
   const [lockNotice, setLockNotice] = useState<string | null>(null);
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
   const [contextLost, setContextLost] = useState(false);
 
   const showNotice = useCallback((msg: string) => {
@@ -953,6 +954,7 @@ export function InteractiveWorldView({
         onDownloadResume={onDownloadResume}
         onOpenResume={onOpenResume}
       />
+      <BackgroundMusic enabled={soundOn} />
     </div>
   );
 }
