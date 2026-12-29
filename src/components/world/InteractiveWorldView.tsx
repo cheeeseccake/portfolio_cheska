@@ -32,7 +32,6 @@ import { SideQuestGameModal } from './SideQuestGameModal';
 import { WelcomeIntro } from './WelcomeIntro';
 import { ZoneDrawer } from './ZoneDrawer';
 import { BackgroundMusic } from './BackgroundMusic';
-import { NowPlayingFlash } from './NowPlayingFlash';
 
 const JOURNEY_STORAGE_KEY = 'cheska_journey_v2';
 const UI_STORAGE_KEY = 'cheska_ui_v2';
@@ -161,8 +160,6 @@ export function InteractiveWorldView({
 
   const [lockNotice, setLockNotice] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(savedUI.soundOn ?? true);
-  const [currentTrack, setCurrentTrack] = useState<{ artist: string; title: string } | null>(null);
-  const [flashVisible, setFlashVisible] = useState(false);
   const [contextLost, setContextLost] = useState(false);
 
   const showNotice = useCallback((msg: string) => {
@@ -992,18 +989,7 @@ export function InteractiveWorldView({
         onDownloadResume={onDownloadResume}
         onOpenResume={onOpenResume}
       />
-      <BackgroundMusic
-        enabled={soundOn}
-        onTrackChange={(track) => {
-          setCurrentTrack(track);
-          setFlashVisible(true);
-        }}
-      />
-      <NowPlayingFlash
-        track={currentTrack}
-        visible={flashVisible}
-        onHide={() => setFlashVisible(false)}
-      />
+      <BackgroundMusic enabled={soundOn} />
     </div>
   );
 }

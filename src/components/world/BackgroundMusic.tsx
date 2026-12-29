@@ -1,38 +1,25 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-interface MusicTrack {
-  src: string;
-  artist: string;
-  title: string;
-}
-
-const MUSIC_TRACKS: MusicTrack[] = [
-  { src: '/bg-music/Beabadoobee - Ripples [GLQrfzMWiZg].mp3', artist: 'Beabadoobee', title: 'Ripples' },
-  { src: '/bg-music/Money Trees [Iy-dJwHVX84].mp3', artist: 'Kendrick Lamar', title: 'Money Trees' },
-  { src: '/bg-music/NIKI - Anaheim (Official Lyric Video) [XAJyKHFe0ME].mp3', artist: 'NIKI', title: 'Anaheim' },
-  { src: '/bg-music/NIKI - Tsunami (Official Lyric Video) [KZG1PO9Crh8].mp3', artist: 'NIKI', title: 'Tsunami' },
+const MUSIC_TRACKS = [
+  '/bg-music/Beabadoobee - Ripples [GLQrfzMWiZg].mp3',
+  '/bg-music/Money Trees [Iy-dJwHVX84].mp3',
+  '/bg-music/NIKI - Anaheim (Official Lyric Video) [XAJyKHFe0ME].mp3',
+  '/bg-music/NIKI - Tsunami (Official Lyric Video) [KZG1PO9Crh8].mp3',
 ];
 
-interface BackgroundMusicProps {
-  enabled: boolean;
-  onTrackChange?: (track: MusicTrack) => void;
-}
-
-export function BackgroundMusic({ enabled, onTrackChange }: BackgroundMusicProps) {
+export function BackgroundMusic({ enabled }: { enabled: boolean }) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const started = useRef(false);
-
-  const pickTrack = useCallback((): MusicTrack => {
+  const pickTrack = useCallback(() => {
     return MUSIC_TRACKS[Math.floor(Math.random() * MUSIC_TRACKS.length)];
   }, []);
 
   const playRandom = useCallback(() => {
     if (!audio.current) return;
     const track = pickTrack();
-    audio.current.src = track.src;
+    audio.current.src = track;
     audio.current.play().catch(() => {});
-    onTrackChange?.(track);
-  }, [pickTrack, onTrackChange]);
+  }, [pickTrack]);
 
   const handleGesture = useCallback(() => {
     if (started.current || !enabled || !audio.current) return;
