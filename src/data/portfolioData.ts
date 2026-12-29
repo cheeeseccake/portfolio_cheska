@@ -310,4 +310,20 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Plot Twist Novel interface representing AI-driven interactive storytelling platform',
     artworkCaption: 'Illustrated concept artwork — Plot Twist Novel',
   },
+  {
+    id: 'thesismate',
+    number: '06',
+    title: 'ThesisMate',
+    category: 'Web Application · Thesis Management',
+    description:
+      'A thesis management system that helps students organize research, track progress, and collaborate with advisors.',
+    context:
+      'A web-based platform built to streamline the thesis writing process, from proposal to final defense, with milestone tracking and document management.',
+    technologies: ['React', 'TypeScript', 'Vercel'],
+    liveUrl: 'https://thesismate-ten.vercel.app/',
+    image: '/src/assets/images/thesis-mate.webp',
+    imageAlt:
+      'ThesisMate interface representing thesis management and research tracking platform',
+    artworkCaption: 'Illustrated concept artwork — ThesisMate',
+  },
 ];
