@@ -294,4 +294,20 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Pearl Quest milk tea management system interface representing centralized business operations',
     artworkCaption: 'Illustrated concept artwork — Pearl Quest Milk Tea Management System',
   },
+  {
+    id: 'plot-twist-novel',
+    number: '05',
+    title: 'Plot Twist Novel',
+    category: 'Web Application · AI Story Platform',
+    description:
+      'An AI-powered interactive storytelling platform that generates dynamic plot twists and narrative choices.',
+    context:
+      'A creative web application built on AI studio tooling, letting users co-write stories with branching plot developments and unexpected narrative turns.',
+    technologies: ['AI Studio', 'React', 'TypeScript', 'Vercel'],
+    liveUrl: 'https://plot-twist-novel.ai.studio/',
+    image: '/src/assets/images/plot-twist.webp',
+    imageAlt:
+      'Plot Twist Novel interface representing AI-driven interactive storytelling platform',
+    artworkCaption: 'Illustrated concept artwork — Plot Twist Novel',
+  },
 ];
