@@ -304,7 +304,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     context:
       'A creative web application built on AI studio tooling, letting users co-write stories with branching plot developments and unexpected narrative turns.',
     technologies: ['AI Studio', 'React', 'TypeScript', 'Vercel'],
-    liveUrl: 'https://plot-twist-novel.ai.studio/',
+    liveUrl: 'https://remix-plot-twist-4688.ai.studio/',
     image: '/src/assets/images/plot-twist.webp',
     imageAlt:
       'Plot Twist Novel interface representing AI-driven interactive storytelling platform',
