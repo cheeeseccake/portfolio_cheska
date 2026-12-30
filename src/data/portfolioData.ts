@@ -337,7 +337,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'A full-stack web application built to foster community engagement, featuring user profiles, event scheduling, and discussion forums.',
     technologies: ['React', 'TypeScript', 'Vercel'],
     liveUrl: 'https://kalinga-one.vercel.app/',
-    image: '/src/assets/images/kalinga-one.webp',
+    image: '/src/assets/images/kalinga.webp',
     imageAlt:
       'Kalinga One interface representing community-driven web platform',
     artworkCaption: 'Illustrated concept artwork — Kalinga One',
