@@ -326,4 +326,20 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'ThesisMate interface representing thesis management and research tracking platform',
     artworkCaption: 'Illustrated concept artwork — ThesisMate',
   },
+  {
+    id: 'kalinga-one',
+    number: '07',
+    title: 'Kalinga One',
+    category: 'Web Application · Community Platform',
+    description:
+      'A community-driven web platform connecting users through shared interests and local events.',
+    context:
+      'A full-stack web application built to foster community engagement, featuring user profiles, event scheduling, and discussion forums.',
+    technologies: ['React', 'TypeScript', 'Vercel'],
+    liveUrl: 'https://kalinga-one.vercel.app/',
+    image: '/src/assets/images/kalinga-one.webp',
+    imageAlt:
+      'Kalinga One interface representing community-driven web platform',
+    artworkCaption: 'Illustrated concept artwork — Kalinga One',
+  },
 ];
